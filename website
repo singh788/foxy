@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foxy Agency - OnlyFans Management & Growth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(20, 20, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #764ba2;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .benefits-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .benefits-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #764ba2;
+        }
+
+        .benefits-list li strong {
+            color: #764ba2;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .contact-info a {
+            color: #64b5f6;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .stat-item span {
+                font-size: 1rem;
+            }
+
+            .daily-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .revenue-amounts {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-elements::before {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-elements::after {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card.mockup-style {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 0;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .testimonial-card.mockup-style:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .mockup-header {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mockup-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .mockup-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff6b6b;
+        }
+
+        .mockup-dots span:nth-child(2) {
+            background: #feca57;
+        }
+
+        .mockup-dots span:nth-child(3) {
+            background: #48ca47;
+        }
+
+        .mockup-title {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .earnings-section {
+            padding: 2rem;
+            color: #333;
+        }
+
+        .earnings-label {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .earnings-total {
+            font-size: 1rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .earnings-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .growth-badge {
+            display: inline-block;
+            background: #00d4aa;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .earnings-chart {
+            height: 50px;
+            background: linear-gradient(90deg, transparent 0%, #00d4aa 50%, transparent 100%);
+            border-radius: 5px;
+            opacity: 0.3;
+        }
+
+        .revenue-timeline {
+            padding: 2rem;
+            color: #333;
+        }
+
+        .timeline-header {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .revenue-amounts {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .revenue-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .revenue-item .amount {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .total-section {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        .gross-net {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .highlight-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4aa;
+            background: rgba(0,212,170,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            border: 2px solid #00d4aa;
+        }
+
+        .creator-stats {
+            padding: 2rem;
+            color: #333;
+        }
+
+        .total-earnings {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4a90e2;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .daily-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-box .amount {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box .label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .top-creator {
+            padding: 2rem;
+            color: #333;
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .balance-info {
+            margin-bottom: 2rem;
+        }
+
+        .current-balance, .pending-balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .current-balance {
+            background: #e8f4fd;
+        }
+
+        .balance-info .label {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .balance-info .amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .withdrawal-btn {
+            width: 100%;
+            background: #00bcd4;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .withdrawal-btn:hover {
+            background: #00acc1;
+        }
+
+        .testimonial-card.tiktok-style {
+            background: linear-gradient(135deg, #ff0050, #ff4081);
+        }
+
+        .tiktok-style .mockup-header {
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tiktok-style .mockup-title {
+            color: white;
+        }
+
+        .tiktok-videos {
+            padding: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .video-item {
+            text-align: center;
+        }
+
+        .video-placeholder {
+            width: 80px;
+            height: 120px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .video-placeholder::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .view-count {
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🦊 Foxy Agency</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="floating-elements"></div>
+        <div class="container">
+            <h1>Foxy Agency</h1>
+            <p>OnlyFans Management & Growth Specialists</p>
+            <a href="#contact" class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>We Grow Your Online Business</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📱 Social Media Management</h3>
+                    <p>Complete management of your Instagram, TikTok, Twitter, and other social platforms with strategic content planning and posting.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 24/7 Fan Chat Management</h3>
+                    <p>Professional chat management so you don't have to. Our team handles all fan interactions professionally around the clock.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Proven Growth Strategies</h3>
+                    <p>We use data-driven strategies and market analysis to maximize your earnings and grow your audience effectively.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 You Create, We Handle Business</h3>
+                    <p>Focus on what you do best - creating content. We handle all the business operations, marketing, and customer service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2>What We Do</h2>
+            <ul class="benefits-list">
+                <li>
+                    <strong>Grow Your Followers:</strong> Our dedicated team analyzes successful models and current trends on Instagram, TikTok, X, Facebook and Reddit. We study algorithms and create custom plans based on your target audience (age, gender, country) with daily guidance and insights.
+                </li>
+                <li>
+                    <strong>Professional Chat Management:</strong> We talk to fans 24/7 professionally, ensuring every interaction maintains your brand image and maximizes engagement.
+                </li>
+                <li>
+                    <strong>Sales Conversion:</strong> We turn your followers into paying customers using proven conversion strategies and personalized fan interactions.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="why-us" class="section stats">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>$0</h3>
+                    <p>Upfront Costs<br>We only make money when you do</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Professional Team<br>Native English speakers, not bots</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3-5x</h3>
+                    <p>More Revenue<br>Proven results from our creators</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>What You Get</h2>
+            <ul class="benefits-list">
+                <li><strong>Complete Package:</strong> Everything you need for success in one comprehensive service</li>
+                <li><strong>Professional Chat Management (24/7):</strong> Round-the-clock professional fan interaction</li>
+                <li><strong>Social Media Growth Strategies:</strong> Tailored plans for each platform</li>
+                <li><strong>Revenue Optimization:</strong> Maximize earnings through proven techniques</li>
+                <li><strong>Daily Guidance:</strong> Ongoing support to help you grow and gain more followers</li>
+                <li><strong>Weekly Payments:</strong> Regular, reliable income distribution</li>
+                <li><strong>Dedicated Account Manager:</strong> Personal point of contact for all your needs</li>
+                <li><strong>Full Business Management:</strong> We handle everything so you can focus on content</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="results" class="section stats">
+        <div class="container">
+            <h2>Real Results From Our Clients</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">Our creators consistently see dramatic improvements in their earnings and follower growth</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card mockup-style">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">OnlyFans Dashboard</div>
+                    </div>
+                    <div class="earnings-section">
+                        <div class="earnings-label">Earnings</div>
+                        <div class="earnings-total">Total</div>
+                        <div class="earnings-amount">$50,120.84</div>
+                        <div class="growth-badge">↗ 3018.8%</div>
+                        <div class="earnings-chart"></div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card mockup-style">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">Revenue Dashboard</div>
+                    </div>
+                    <div class="revenue-timeline">
+                        <div class="timeline-header">From Dec 2, 2023 To May 19, 2025</div>
+                        <div class="revenue-amounts">
+                            <div class="revenue-item">
+                                <span class="amount">$155,944.56</span>
+                                <span class="amount">$124,732.08</span>
+                            </div>
+                            <div class="revenue-item">
+                                <span class="amount">$40,743.73</span>
+                                <span class="amount">$32,595.00</span>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <div class="gross-net">
+                                <span>GROSS $639,663.96</span>
+                                <span>NET $511,699.16</span>
+                            </div>
+                            <div class="highlight-amount">$108,529.88</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card mockup-style">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">Creator Earnings</div>
+                    </div>
+                    <div class="creator-stats">
+                        <div class="total-earnings">$34,440.56</div>
+                        <div class="daily-breakdown">
+                            <div class="stat-box">
+                                <span class="amount">$2,049.02</span>
+                                <span class="label">Subscriptions</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="amount">$462.95</span>
+                                <span class="label">Posts</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="amount">$25,175.16</span>
+                                <span class="label">Messages</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card mockup-style">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">Top Creator Status</div>
+                    </div>
+                    <div class="top-creator">
+                        <div class="achievement-badge">⭐ YOU ARE IN THE TOP 1.9% OF ALL CREATORS!</div>
+                        <div class="balance-info">
+                            <div class="current-balance">
+                                <span class="label">CURRENT BALANCE</span>
+                                <span class="amount">$3,865.03</span>
+                            </div>
+                            <div class="pending-balance">
+                                <span class="label">PENDING BALANCE</span>
+                                <span class="amount">$4,906.72</span>
+                            </div>
+                        </div>
+                        <div class="withdrawal-section">
+                            <button class="withdrawal-btn">REQUEST WITHDRAWAL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card mockup-style tiktok-style">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">TikTok Viral Success</div>
+                    </div>
+                    <div class="tiktok-videos">
+                        <div class="video-item">
+                            <div class="video-placeholder"></div>
+                            <div class="view-count">👁 58.8 M</div>
+                        </div>
+                        <div class="video-item">
+                            <div class="video-placeholder"></div>
+                            <div class="view-count">👁 1.3 M</div>
+                        </div>
+                        <div class="video-item">
+                            <div class="video-placeholder"></div>
+                            <div class="view-count">👁 1.2 M</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2>Ready To Start?</h2>
+            <div class="contact-info">
+                <h3>Get Started Today</h3>
+                <p>Interested or have questions? We'll get back to you in less than 24 hours with next steps and a personalized proposition on how we can help you grow.</p>
+                <p><strong>Email:</strong> <a href="mailto:foxyagency@winorlose17.com">foxyagency@winorlose17.com</a></p>
+                <a href="mailto:foxyagency@winorlose17.com" class="cta-button" style="margin-top: 1rem;">Contact Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Foxy Agency. All rights reserved. | Professional OnlyFans Management Services</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(20, 20, 40, 0.98)';
+            } else {
+                header.style.background = 'rgba(20, 20, 40, 0.95)';
+            }
+        });
+
+        // Add animation to feature cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
